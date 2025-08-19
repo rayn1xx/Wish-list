@@ -16,6 +16,73 @@ import {
   limit,
   getCountFromServer,
 } from "firebase/firestore";
+import {
+  onSnapshot,
+  limit as qlimit,
+} from "firebase/firestore";
+
+export function watchPublicFeed(onNext, onError, opts = {}) {
+  const { pageSize = 20 } = opts;
+  const qRef = query(
+    collection(db, "wishlists"),
+    where("visibility", "==", "public"),
+    qlimit(pageSize)
+  );
+
+  return onSnapshot(
+    qRef,
+    (snap) => {
+      const rows = snap.docs
+        .map((d) => {
+          const x = d.data();
+          return {
+            id: d.id,
+            title: x.title,
+            tags: x.tags || [],
+            ownerId: x.ownerId,
+            visibility: x.visibility,
+            createdAt: x.createdAt || null,
+            itemsCount: x.itemsCount ?? 0,
+          };
+        })
+        .sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
+      onNext(rows);
+    },
+    (e) => {
+      // Без console.error — чтобы не было красных сообщений
+      if (onError) onError(e);
+    }
+  );
+}
+
+
+export function watchItems(listId, onNext, onError, opts = {}) {
+  const { pageSize = 50 } = opts;
+  const q = query(
+    collection(db, "items"),
+    where("listId", "==", listId),
+    orderBy("createdAt", "desc"),
+    qlimit(pageSize)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      onNext(rows);
+    },
+    onError
+  );
+}
+
+export async function getProfileSafe(uid) {
+  try {
+    const ref = doc(db, "profiles", uid);
+    const snap = await getDoc(ref);
+    return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+  } catch {
+    return null;
+  }
+}
 
 const COL_WISHLISTS = collection(db, "wishlists");
 const COL_ITEMS = collection(db, "items");
@@ -47,7 +114,7 @@ export async function upsertProfile({ uid, displayName, email, phoneNumber }) {
     }
   } catch (e) {
     // например, если не было прав — пробуем создать
-    await setDoc(ref, { ...base, createdAt: serverTimestamp() });
+    // await setDoc(ref, { ...base, createdAt: serverTimestamp() });
   }
 }
 

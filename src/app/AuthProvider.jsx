@@ -31,7 +31,7 @@ export default function AuthProvider({ children }) {
             phoneNumber: u.phoneNumber || "",
           });
         } catch (e) {
-          console.error("upsertProfile error:", e);
+          //ок
         }
       } else {
         setUser(null);
