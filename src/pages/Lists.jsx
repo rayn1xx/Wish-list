@@ -4,7 +4,7 @@ import ListCard from "../components/cards/ListCard";
 import EmptyState from "../components/ui/EmptyState";
 import Modal from "../components/ui/Modal";
 import NewListForm from "../components/forms/NewListForm";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../app/AuthProvider";
 import * as api from "../lib/api.firebase";
 
@@ -15,79 +15,41 @@ export default function Lists() {
   const [lists, setLists] = useState(null);
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState("");
-  const [filter, setFilter] = useState("all"); // all | public | private
-
-  const load = async () => {
-    if (!uid) return;
-    try {
-      setErr("");
-      const rows = await api.getMyLists(uid);
-      setLists(rows);
-    } catch (e) {
-      setErr(e?.message || "Ошибка загрузки");
-      setLists([]);
-    }
-  };
 
   useEffect(() => {
-    if (!loading && uid) load();
+    if (loading || !uid) return;
+    setErr("");
+    let mounted = true;
+    api.getMyLists(uid).then((rows) => mounted && setLists(rows)).catch((e) => {
+      setErr(e?.message || "Ошибка загрузки");
+      setLists([]);
+    });
+    return () => { mounted = false; };
   }, [loading, uid]);
-
-  const filtered = useMemo(() => {
-    if (!Array.isArray(lists)) return [];
-    if (filter === "all") return lists;
-    return lists.filter((l) => (filter === "public" ? l.visibility === "public" : l.visibility !== "public"));
-  }, [lists, filter]);
-
-  const controls = (
-    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-      <select
-        value={filter}
-        onChange={(e) => setFilter(e.target.value)}
-        aria-label="Фильтр видимости"
-        style={{
-          padding: "8px 10px",
-          borderRadius: 12,
-          border: "1px solid rgba(0,0,0,.12)",
-          background: "var(--color-bg)",
-        }}
-      >
-        <option value="all">Все</option>
-        <option value="public">Публичные</option>
-        <option value="private">Приватные</option>
-      </select>
-      {isAuthed && (
-        <button className="button" onClick={() => setOpen(true)}>
-          + Новый список
-        </button>
-      )}
-    </div>
-  );
 
   return (
     <Layout>
-      <Section title="Мои списки" right={controls}>
+      <Section
+        title="Мои списки"
+        right={isAuthed && <button className="button" onClick={() => setOpen(true)}>+ Новый список</button>}
+      >
         {loading ? (
           <EmptyState title="Загрузка…" subtitle="Секунду" />
         ) : !isAuthed ? (
           <EmptyState title="Требуется вход" subtitle="Авторизуйтесь, чтобы видеть свои списки" />
         ) : !lists ? (
           <EmptyState title="Загрузка…" subtitle="Секунду" />
-        ) : filtered.length === 0 ? (
+        ) : lists.length === 0 ? (
           <EmptyState
-            title="Нет списков по фильтру"
-            subtitle={
-              filter === "all"
-                ? "Создайте первый вишлист"
-                : "Поменяйте фильтр или создайте список с нужной видимостью"
-            }
-            action={isAuthed && <button className="button" onClick={() => setOpen(true)}>Создать</button>}
+            title="У вас нет списков"
+            subtitle="Нажмите «Новый список», чтобы начать"
+            action={<button className="button" onClick={() => setOpen(true)}>Создать</button>}
           />
         ) : (
           <>
             {err && <div style={{ color: "crimson", marginBottom: 12 }}>{err}</div>}
             <div className="grid">
-              {filtered.map((l) => (
+              {lists.map((l) => (
                 <ListCard
                   key={l.id}
                   id={l.id}
@@ -105,13 +67,15 @@ export default function Lists() {
       {isAuthed && (
         <Modal open={open} onClose={() => setOpen(false)} title="Новый список">
           <NewListForm
-            onSubmit={async (payload) => {
+            onSubmit={async ({ title, tags = [], visibility = "private" }) => {
+              setErr("");
               try {
-                await api.createList(uid, payload);
+                await api.createList(uid, { title, tags, visibility });
                 setOpen(false);
-                await load();
+                const rows = await api.getMyLists(uid);
+                setLists(rows);
               } catch (e) {
-                alert(e?.message || "Не удалось создать список");
+                setErr(e?.message || "Не удалось создать список");
               }
             }}
           />

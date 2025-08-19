@@ -5,7 +5,7 @@ module.exports = {
   parserOptions: {
     ecmaVersion: "latest",
     sourceType: "module",
-    project: ["./tsconfig.json"]
+    project: ["./tsconfig.json"],
   },
   plugins: ["@typescript-eslint", "react-refresh", "react-hooks"],
   extends: [
@@ -13,11 +13,11 @@ module.exports = {
     "plugin:@typescript-eslint/recommended",
     "plugin:react-hooks/recommended",
     "plugin:react-refresh/recommended",
-    "prettier"
+    "prettier",
   ],
   ignorePatterns: ["dist", "node_modules", "coverage"],
   rules: {
-    "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
-    "react-refresh/only-export-components": "off"
-  }
+    "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+    "react-refresh/only-export-components": "off",
+  },
 };

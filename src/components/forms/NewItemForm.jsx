@@ -20,30 +20,17 @@ export default function NewItemForm({ onSubmit, onCancel }) {
 
       <label>
         Название
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
+        <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required />
       </label>
 
       <label>
         Ссылка
-        <input
-          type="text"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-        />
+        <input type="text" value={url} onChange={(e) => setUrl(e.target.value)} />
       </label>
 
       <label>
         Цена
-        <input
-          type="number"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-        />
+        <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
       </label>
 
       <div style={{ marginTop: 16, display: "flex", gap: 8 }}>

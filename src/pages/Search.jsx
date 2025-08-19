@@ -16,7 +16,10 @@ function PersonCard({ user }) {
       </div>
       <div style={{ fontSize: 13, opacity: 0.8 }}>Публичных списков: {user.publicCount}</div>
       <div>
-        <Link className="button" to={`/search?q=${encodeURIComponent(user.email || user.name || user.uid)}`}>
+        <Link
+          className="button"
+          to={`/search?q=${encodeURIComponent(user.email || user.name || user.uid)}`}
+        >
           Показать списки
         </Link>
       </div>
@@ -59,7 +62,9 @@ export default function Search() {
         if (alive) setLoading(false);
       }
     })();
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [q, me]);
 
   return (
@@ -93,8 +98,9 @@ export default function Search() {
                 <div className="grid">
                   {lists.map((l) => (
                     <div key={l.id} className="card" style={{ padding: 14 }}>
-                      <div style={{ fontSize: 12, opacity: .7, marginBottom: 6 }}>
-                        {l.owner?.name || "Пользователь"} {l.owner?.email ? `· ${l.owner.email}` : ""}
+                      <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 6 }}>
+                        {l.owner?.name || "Пользователь"}{" "}
+                        {l.owner?.email ? `· ${l.owner.email}` : ""}
                       </div>
                       <ListCard
                         id={l.id}

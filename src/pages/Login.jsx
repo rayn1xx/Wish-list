@@ -61,18 +61,31 @@ export default function Login() {
         <form onSubmit={onSubmit}>
           {mode === "signup" && (
             <>
-              <label>Имя<br />
+              <label>
+                Имя
+                <br />
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Иван" />
               </label>
-              <br /><br />
+              <br />
+              <br />
             </>
           )}
-          <label>Email<br />
+          <label>
+            Email
+            <br />
             <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
-          <br /><br />
-          <label>Пароль<br />
-            <input required type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
+          <br />
+          <br />
+          <label>
+            Пароль
+            <br />
+            <input
+              required
+              type="password"
+              value={pass}
+              onChange={(e) => setPass(e.target.value)}
+            />
           </label>
           {err && <div style={{ color: "crimson", marginTop: 8 }}>{err}</div>}
           <button className="button" type="submit" style={{ marginTop: 12 }}>
@@ -81,9 +94,11 @@ export default function Login() {
         </form>
 
         <hr style={{ margin: "1rem 0" }} />
-        <button className="button" onClick={onGoogle}>Войти через Google</button>
+        <button className="button" onClick={onGoogle}>
+          Войти через Google
+        </button>
 
-        <p style={{ opacity: .7, marginTop: 12 }}>
+        <p style={{ opacity: 0.7, marginTop: 12 }}>
           Вернуться на <Link to="/">главную</Link>
         </p>
       </section>

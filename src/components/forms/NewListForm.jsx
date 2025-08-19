@@ -11,7 +11,7 @@ export default function NewListForm({ onSubmit }) {
       title: title.trim(),
       tags: tags
         .split(",")
-        .map(s => s.trim())
+        .map((s) => s.trim())
         .filter(Boolean),
       visibility,
     };
@@ -25,7 +25,12 @@ export default function NewListForm({ onSubmit }) {
     <form onSubmit={submit} style={{ display: "grid", gap: 12, minWidth: 320 }}>
       <label>
         <div>Название</div>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="Например: ДР 2025" />
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+          placeholder="Например: ДР 2025"
+        />
       </label>
 
       <label>
@@ -42,7 +47,9 @@ export default function NewListForm({ onSubmit }) {
       </label>
 
       <div style={{ textAlign: "right" }}>
-        <button className="button" type="submit">Создать</button>
+        <button className="button" type="submit">
+          Создать
+        </button>
       </div>
     </form>
   );

@@ -1,15 +1,27 @@
 import { db } from "./firebase";
 import {
-  addDoc, collection, serverTimestamp, doc, getDoc, getDocs,
-  updateDoc, setDoc, query, where, orderBy, startAt, endAt, limit,
-  getCountFromServer
+  addDoc,
+  collection,
+  serverTimestamp,
+  doc,
+  getDoc,
+  getDocs,
+  updateDoc,
+  setDoc,
+  query,
+  where,
+  orderBy,
+  startAt,
+  endAt,
+  limit,
+  getCountFromServer,
 } from "firebase/firestore";
 
 const COL_WISHLISTS = collection(db, "wishlists");
 const COL_ITEMS = collection(db, "items");
 const COL_PROFILES = collection(db, "profiles");
 
-const mapDocs = (snap) => snap.docs.map(d => ({ id: d.id, ...d.data() }));
+const mapDocs = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 
 /** Создание/обновление публичного профиля пользователя */
 export async function upsertProfile({ uid, displayName, email, phoneNumber }) {
@@ -55,7 +67,7 @@ export async function createList(uid, { title, tags = [], visibility = "private"
 export async function getMyLists(uid) {
   const snap = await getDocs(query(COL_WISHLISTS, where("ownerId", "==", uid)));
   const rows = mapDocs(snap);
-  return rows.sort((a,b)=>(b.createdAt?.seconds??0)-(a.createdAt?.seconds??0));
+  return rows.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
 }
 
 /** Добавить элемент (без фото) */
@@ -104,7 +116,9 @@ export async function searchProfiles(rawQ) {
 
   // 2) точный телефон (только цифры)
   if (phoneDigits) {
-    const s = await getDocs(query(COL_PROFILES, where("phoneDigits", "==", phoneDigits), limit(10)));
+    const s = await getDocs(
+      query(COL_PROFILES, where("phoneDigits", "==", phoneDigits), limit(10))
+    );
     users = users.concat(mapDocs(s));
   }
 
@@ -161,9 +175,11 @@ export async function searchProfiles(rawQ) {
 
 /** Публичные списки конкретного пользователя */
 export async function getPublicListsByOwner(uid) {
-  const snap = await getDocs(query(COL_WISHLISTS, where("ownerId", "==", uid), where("visibility", "==", "public")));
+  const snap = await getDocs(
+    query(COL_WISHLISTS, where("ownerId", "==", uid), where("visibility", "==", "public"))
+  );
   const rows = mapDocs(snap);
-  return rows.sort((a,b)=>(b.createdAt?.seconds??0)-(a.createdAt?.seconds??0));
+  return rows.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
 }
 
 /** Совмещённый поиск публичных списков по запросу (люди → их публичные списки) */
@@ -172,7 +188,8 @@ export async function searchPublicWishlists(rawQ) {
   const results = [];
   for (const p of people) {
     const lists = await getPublicListsByOwner(p.uid);
-    for (const l of lists) results.push({ ...l, owner: { uid: p.uid, name: p.name, email: p.email } });
+    for (const l of lists)
+      results.push({ ...l, owner: { uid: p.uid, name: p.name, email: p.email } });
   }
-  return results.sort((a,b)=>(b.createdAt?.seconds??0)-(a.createdAt?.seconds??0));
+  return results.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
 }

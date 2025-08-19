@@ -4,5 +4,4 @@
   "compilerOptions": {
     "types": ["vitest", "vite/client", "@testing-library/jest-dom"]
   }
-
 }

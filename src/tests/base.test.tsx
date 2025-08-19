@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import React from "react";
 
 function Hello() {
-  return <h1>Привет, T‑Wish!</h1>;
+  return <h1>Т-лист</h1>;
 }
 
 test("рендерится заголовок", () => {

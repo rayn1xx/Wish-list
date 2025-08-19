@@ -5,7 +5,9 @@ export default function Layout({ children }) {
   return (
     <>
       <Header />
-      <main className="container" role="main">{children}</main>
+      <main className="container" role="main">
+        {children}
+      </main>
       <Footer />
     </>
   );

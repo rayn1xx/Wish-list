@@ -43,10 +43,7 @@ export default function AuthProvider({ children }) {
     return () => unsub();
   }, []);
 
-  const value = useMemo(
-    () => ({ user, loading, isAuthed: !!user }),
-    [user, loading]
-  );
+  const value = useMemo(() => ({ user, loading, isAuthed: !!user }), [user, loading]);
 
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }

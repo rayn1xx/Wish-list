@@ -3,7 +3,9 @@ import Badge from "../ui/Badge";
 
 const VisBadge = ({ v }) => {
   const isPublic = v === "public";
-  const bg = isPublic ? "linear-gradient(0deg,#ffe066,#ffd32a)" : "linear-gradient(0deg,#e9ecef,#dee2e6)";
+  const bg = isPublic
+    ? "linear-gradient(0deg,#ffe066,#ffd32a)"
+    : "linear-gradient(0deg,#e9ecef,#dee2e6)";
   const color = isPublic ? "#111" : "#333";
   return (
     <span
@@ -32,7 +34,9 @@ export default function ListCard({ id, title, itemsCount = 0, tags = [], visibil
       aria-label={`Список ${title}`}
       style={{ display: "grid", gap: 10, padding: 16, textDecoration: "none" }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "space-between" }}>
+      <div
+        style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "space-between" }}
+      >
         <strong style={{ fontSize: 16, lineHeight: 1.2, flex: "1 1 auto" }}>{title}</strong>
         <VisBadge v={visibility} />
       </div>

@@ -52,7 +52,11 @@ export default function ListDetails() {
         <EmptyState
           title={denied ? "Нет доступа" : "Ошибка загрузки"}
           subtitle={denied ? "Список приватный." : err}
-          action={<Link className="button" to="/lists">К моим спискам</Link>}
+          action={
+            <Link className="button" to="/lists">
+              К моим спискам
+            </Link>
+          }
         />
       </Layout>
     );
@@ -64,7 +68,11 @@ export default function ListDetails() {
         <EmptyState
           title="Список не найден"
           subtitle="Проверьте ссылку."
-          action={<Link className="button" to="/lists">К моим спискам</Link>}
+          action={
+            <Link className="button" to="/lists">
+              К моим спискам
+            </Link>
+          }
         />
       </Layout>
     );
@@ -83,14 +91,18 @@ export default function ListDetails() {
                 + Добавить желание
               </button>
             )}
-            <Link className="button" to="/lists">Назад</Link>
+            <Link className="button" to="/lists">
+              Назад
+            </Link>
           </div>
         }
       >
         {!!list.tags?.length && (
           <div style={{ marginBottom: 16, opacity: 0.8 }}>
             {list.tags.map((t, i) => (
-              <span key={i} style={{ marginRight: 8 }}>#{String(t)}</span>
+              <span key={i} style={{ marginRight: 8 }}>
+                #{String(t)}
+              </span>
             ))}
           </div>
         )}

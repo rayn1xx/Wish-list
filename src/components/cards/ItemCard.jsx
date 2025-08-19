@@ -7,9 +7,7 @@ export default function ItemCard({ title, url, price }) {
           ссылка
         </a>
       )}
-      <div style={{ opacity: 0.8 }}>
-        {price ? `${price} ₽` : "Цена не указана"}
-      </div>
+      <div style={{ opacity: 0.8 }}>{price ? `${price} ₽` : "Цена не указана"}</div>
     </div>
   );
 }

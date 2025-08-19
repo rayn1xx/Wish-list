@@ -9,7 +9,7 @@ export async function ensureUserProfile(u) {
     displayName: u.displayName || "",
     displayNameLower: (u.displayName || "").toLowerCase(),
     emailLower: (u.email || "").toLowerCase(),
-    createdAt: serverTimestamp()
+    createdAt: serverTimestamp(),
   };
   if (!snap.exists()) {
     await setDoc(ref, base);

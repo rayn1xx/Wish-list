@@ -1,7 +1,7 @@
 .header {
   width: 100%;
   background: var(--color-bg);
-  border-bottom: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -17,24 +17,246 @@
   margin: 0 auto;
 }
 
-.brand { display: flex; align-items: center; font-weight: 900; }
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 900;
+}
 .brandBadge {
-  display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
-  background:var(--t-yellow);color:var(--t-black);font-weight:900;margin-right:.5rem;box-shadow:var(--shadow);
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--t-yellow);
+  color: var(--t-black);
+  font-weight: 900;
+  margin-right: 0.5rem;
+  box-shadow: var(--shadow);
 }
 
-.nav { display: flex; gap: 16px; align-items: center; }
-.active { border-bottom: 3px solid var(--t-yellow); }
+.nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.active {
+  border-bottom: 3px solid var(--t-yellow);
+}
 
-.searchForm { display: flex; align-items: center; gap: 8px; }
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .searchInput {
   min-width: 260px;
   max-width: 360px;
 }
 
 @media (max-width: 900px) {
-  .searchInput { min-width: 180px; max-width: 220px; }
+  .searchInput {
+    min-width: 180px;
+    max-width: 220px;
+  }
 }
 @media (max-width: 640px) {
-  .searchInput { display: none; } /* на мобильном прячем поле, оставляем кнопку */
+  .searchInput {
+    display: none;
+  } /* на мобильном прячем поле, оставляем кнопку */
+}
+
+/* src/components/Header/Header.module.css */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+
+  /* mobile-first раскладка */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--header-h);
+  padding-inline: var(--space-3);
+}
+
+@media (min-width: 760px) {
+  .header {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-3);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 900;
+  text-decoration: none;
+  color: inherit;
+  font-size: 1.1rem;
+}
+
+.brandBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--t-yellow);
+  color: var(--t-black);
+  font-weight: 900;
+  box-shadow: var(--shadow);
+}
+
+/* навигация — скрыта на мобилках */
+.nav {
+  display: none;
+  gap: var(--space-2);
+}
+@media (min-width: 760px) {
+  .nav { display: inline-flex; }
+}
+.nav a {
+  text-decoration: none;
+  color: inherit;
+  padding: .6rem .8rem;
+  border-radius: 10px;
+}
+.nav a:hover { background: rgba(0,0,0,.05); }
+/* в тёмной теме фон берётся из переменных, поэтому отдельное переопределение не требуется */
+.active {
+  background: var(--color-muted);
+  font-weight: 700;
+}
+
+/* поиск */
+.searchForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem;
+}
+@media (min-width: 760px) {
+  .searchForm {
+    grid-template-columns: minmax(200px, 320px) auto auto;
+    justify-self: end;
+  }
+}
+.searchInput { min-width: 0; }
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+
+  /* легкая тень, чтобы отделить от контента */
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--header-text);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.brandBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-weight: 900;
+  box-shadow: 0 6px 18px rgba(0,0,0,.1);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--header-text);
+  opacity: .9;
+  transition: opacity .15s ease, color .15s ease;
+}
+
+.nav a:hover { opacity: 1; }
+
+.active {
+  color: var(--link-active);
+  font-weight: 700;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchInput {
+  width: min(44vw, 420px);
+  padding: .6rem .8rem;
+  border-radius: 12px;
+  border: 1px solid var(--header-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--link-active);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+}
+
+/* кнопка – наследует переменные */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 16px;
+  padding: .7rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  transition: transform .05s ease, box-shadow .15s ease;
+}
+.button:hover { box-shadow: 0 12px 26px rgba(0,0,0,.12); }
+.button:active { transform: translateY(1px); }
+
+/* мобильные правки */
+@media (max-width: 768px) {
+  .inner { padding: 10px 16px; gap: 10px; }
+  .nav { display: none; } /* если нужен бургер — можно добавить позже */
+  .searchInput { width: 52vw; }
 }

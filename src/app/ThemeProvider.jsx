@@ -11,7 +11,13 @@ export default function ThemeProvider({ children }) {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggle = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+  const toggle = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
-  return <ThemeCtx.Provider value={{ theme, toggle }}>{children}</ThemeCtx.Provider>;
+  return (
+    <ThemeCtx.Provider value={{ theme, toggle }}>
+      {children}
+    </ThemeCtx.Provider>
+  );
 }

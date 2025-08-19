@@ -1,7 +1,5 @@
 import { db } from "./firebase";
-import {
-  collection, getDocs, query, where, orderBy, limit
-} from "firebase/firestore";
+import { collection, getDocs, query, where, orderBy, limit } from "firebase/firestore";
 
 const USERS = collection(db, "users");
 const WISHLISTS = collection(db, "wishlists");
@@ -31,13 +29,24 @@ export async function findUsersByPhone(phoneRaw) {
 export async function findUsersByNamePrefix(name) {
   const s = name.trim().toLowerCase();
   if (!s) return [];
-  const q = query(USERS, where("displayNameLower", ">=", s), where("displayNameLower", "<", s + "\uf8ff"), limit(20));
+  const q = query(
+    USERS,
+    where("displayNameLower", ">=", s),
+    where("displayNameLower", "<", s + "\uf8ff"),
+    limit(20)
+  );
   const snap = await getDocs(q);
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
 export async function getPublicWishlistsByUser(uid) {
-  const q = query(WISHLISTS, where("ownerId", "==", uid), where("visibility", "==", "public"), orderBy("createdAt", "desc"), limit(50));
+  const q = query(
+    WISHLISTS,
+    where("ownerId", "==", uid),
+    where("visibility", "==", "public"),
+    orderBy("createdAt", "desc"),
+    limit(50)
+  );
   const snap = await getDocs(q);
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
@@ -59,7 +68,7 @@ export async function searchUsersWithLists(input) {
   const enriched = await Promise.all(
     users.map(async (u) => ({
       user: u,
-      lists: await getPublicWishlistsByUser(u.id)
+      lists: await getPublicWishlistsByUser(u.id),
     }))
   );
   return enriched.filter((e) => e.lists.length > 0);

@@ -8,7 +8,7 @@ import { useAuth } from "../app/AuthProvider";
 import * as api from "../lib/api.firebase";
 
 export default function Profile() {
-  const { id } = useParams();         // id: 'me' | <uid>
+  const { id } = useParams(); // id: 'me' | <uid>
   const { user } = useAuth();
   const myUid = user?.uid || null;
 
@@ -39,9 +39,9 @@ export default function Profile() {
       }
 
       try {
-        const p = await api.getProfile
+        const p = (await api.getProfile)
           ? await api.getProfile(targetUid)
-          : (await import("../lib/api.firebase")).then(m => m.getProfile(targetUid));
+          : (await import("../lib/api.firebase")).then((m) => m.getProfile(targetUid));
 
         if (!alive) return;
 
@@ -55,7 +55,7 @@ export default function Profile() {
             });
             const p2 = await (api.getProfile
               ? api.getProfile(targetUid)
-              : (await import("../lib/api.firebase")).then(m => m.getProfile(targetUid)));
+              : (await import("../lib/api.firebase")).then((m) => m.getProfile(targetUid)));
             if (!alive) return;
             setProfile(p2);
           } catch (e) {
@@ -85,7 +85,9 @@ export default function Profile() {
     }
 
     load();
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [targetUid, amOwner, myUid, user]);
 
   if (id === "me" && !myUid) {
@@ -94,7 +96,11 @@ export default function Profile() {
         <EmptyState
           title="Требуется вход"
           subtitle="Авторизуйтесь, чтобы открыть профиль"
-          action={<Link className="button" to="/login">Войти</Link>}
+          action={
+            <Link className="button" to="/login">
+              Войти
+            </Link>
+          }
         />
       </Layout>
     );
@@ -114,7 +120,11 @@ export default function Profile() {
         <EmptyState
           title="Ошибка загрузки"
           subtitle={err}
-          action={<Link className="button" to="/lists">К моим спискам</Link>}
+          action={
+            <Link className="button" to="/lists">
+              К моим спискам
+            </Link>
+          }
         />
       </Layout>
     );
@@ -126,7 +136,11 @@ export default function Profile() {
         <EmptyState
           title="Профиль не найден"
           subtitle="Такого пользователя нет или профиль ещё не создан"
-          action={<Link className="button" to="/lists">К моим спискам</Link>}
+          action={
+            <Link className="button" to="/lists">
+              К моим спискам
+            </Link>
+          }
         />
       </Layout>
     );
@@ -139,16 +153,26 @@ export default function Profile() {
     <Layout>
       <Section
         title={title}
-        right={<Link className="button" to="/search?q=">Поиск</Link>}
+        right={
+          <Link className="button" to="/search?q=">
+            Поиск
+          </Link>
+        }
       >
-        {sub && <div style={{ marginBottom: 14, opacity: .8 }}>{sub}</div>}
+        {sub && <div style={{ marginBottom: 14, opacity: 0.8 }}>{sub}</div>}
 
         {lists.length === 0 ? (
           <EmptyState
             title={amOwner ? "У вас пока нет списков" : "Нет публичных списков"}
-            subtitle={amOwner ? "Создайте первый вишлист" : "У пользователя нет публичных вишлистов"}
+            subtitle={
+              amOwner ? "Создайте первый вишлист" : "У пользователя нет публичных вишлистов"
+            }
             action={
-              amOwner && <Link to="/lists" className="button">К спискам</Link>
+              amOwner && (
+                <Link to="/lists" className="button">
+                  К спискам
+                </Link>
+              )
             }
           />
         ) : (

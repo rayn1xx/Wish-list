@@ -43,7 +43,12 @@ export default function Header() {
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
-          <form className={styles.searchForm} role="search" aria-label="Поиск по вишлистам" onSubmit={onSubmit}>
+          <form
+            className={styles.searchForm}
+            role="search"
+            aria-label="Поиск по вишлистам"
+            onSubmit={onSubmit}
+          >
             <input
               className={styles.searchInput}
               placeholder="Поиск…"
@@ -51,7 +56,9 @@ export default function Header() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
-            <button className="button" type="submit">Найти</button>
+            <button className="button" type="submit">
+              Найти
+            </button>
           </form>
 
           <ThemeToggle />
@@ -59,15 +66,25 @@ export default function Header() {
           {isAuthed ? (
             <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
               <span
-                style={{ opacity: 0.7, maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+                style={{
+                  opacity: 0.7,
+                  maxWidth: 180,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
                 title={user?.displayName || user?.email}
               >
                 {user?.displayName || user?.email}
               </span>
-              <button className="button" onClick={() => logout()}>Выйти</button>
+              <button className="button" onClick={() => logout()}>
+                Выйти
+              </button>
             </div>
           ) : (
-            <button className="button" onClick={() => navigate("/login")}>Войти</button>
+            <button className="button" onClick={() => navigate("/login")}>
+              Войти
+            </button>
           )}
         </div>
       </div>

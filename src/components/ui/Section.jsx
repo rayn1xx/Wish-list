@@ -1,18 +1,13 @@
-export default function Section({ title, right = null, children }) {
+export default function Section({ title, right, children }) {
   return (
-    <section style={{ margin: "1rem 0" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: ".5rem",
-        }}
-      >
-        <h2 style={{ margin: 0 }}>{title}</h2>
-        {right}
+    <section className="section">
+      <div className="container">
+        <div className="section-head">
+          <div className="section-title">{title}</div>
+          {right}
+        </div>
+        {children}
       </div>
-      {children}
     </section>
   );
 }
