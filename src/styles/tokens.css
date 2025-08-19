@@ -1,0 +1,20 @@
+:root {
+  --t-yellow: #ffd600;
+  --t-black: #111;
+
+  --color-bg: #fff;
+  --color-text: #111;
+  --color-muted: #f7f7f7;
+
+  --color-primary: var(--t-yellow);
+  --color-primary-contrast: #111;
+
+  --radius: 18px;
+  --shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+[data-theme="dark"] {
+  --color-bg: #121212;
+  --color-text: #f3f3f3;
+  --color-muted: #1b1b1b;
+  --color-primary-contrast: #111;
+}
