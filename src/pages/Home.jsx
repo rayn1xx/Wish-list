@@ -17,9 +17,7 @@ export default function Home() {
     <Layout>
       <section className="card" style={{ marginTop: "1rem" }}>
         <h1 style={{ marginTop: 0 }}>Т-лист</h1>
-        <p>
-          Вдохновляйтесь идеями других
-        </p>
+        <p>Вдохновляйтесь идеями других</p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <Link className="button" to="/lists">
             Мои списки

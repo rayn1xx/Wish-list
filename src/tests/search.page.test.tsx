@@ -7,7 +7,13 @@ const searchProfiles = vi.fn(async () => [
   { uid: "U1", name: "Ира Иванова", email: "ira@example.com", phone: "", publicCount: 1 },
 ]);
 const searchPublicWishlists = vi.fn(async () => [
-  { id: "WL1", title: "Подарки", tags: ["books"], visibility: "public", owner: { uid: "U1", name: "Ира Иванова", email: "ira@example.com" } },
+  {
+    id: "WL1",
+    title: "Подарки",
+    tags: ["books"],
+    visibility: "public",
+    owner: { uid: "U1", name: "Ира Иванова", email: "ira@example.com" },
+  },
 ]);
 vi.mock("../lib/api.firebase", () => ({
   searchProfiles,

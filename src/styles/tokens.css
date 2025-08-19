@@ -11,10 +11,10 @@
   --color-primary-contrast: #1a1a1a;
 
   --radius: 16px;
-  --shadow: 0 10px 24px rgba(0,0,0,.08);
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 
-  --space-1: .5rem;
-  --space-2: .75rem;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
   --space-3: 1rem;
   --space-4: 1.25rem;
   --space-5: 1.5rem;

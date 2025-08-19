@@ -20,18 +20,29 @@ export default function Lists() {
     if (loading || !uid) return;
     setErr("");
     let mounted = true;
-    api.getMyLists(uid).then((rows) => mounted && setLists(rows)).catch((e) => {
-      setErr(e?.message || "Ошибка загрузки");
-      setLists([]);
-    });
-    return () => { mounted = false; };
+    api
+      .getMyLists(uid)
+      .then((rows) => mounted && setLists(rows))
+      .catch((e) => {
+        setErr(e?.message || "Ошибка загрузки");
+        setLists([]);
+      });
+    return () => {
+      mounted = false;
+    };
   }, [loading, uid]);
 
   return (
     <Layout>
       <Section
         title="Мои списки"
-        right={isAuthed && <button className="button" onClick={() => setOpen(true)}>+ Новый список</button>}
+        right={
+          isAuthed && (
+            <button className="button" onClick={() => setOpen(true)}>
+              + Новый список
+            </button>
+          )
+        }
       >
         {loading ? (
           <EmptyState title="Загрузка…" subtitle="Секунду" />
@@ -43,7 +54,11 @@ export default function Lists() {
           <EmptyState
             title="У вас нет списков"
             subtitle="Нажмите «Новый список», чтобы начать"
-            action={<button className="button" onClick={() => setOpen(true)}>Создать</button>}
+            action={
+              <button className="button" onClick={() => setOpen(true)}>
+                Создать
+              </button>
+            }
           />
         ) : (
           <>

@@ -155,7 +155,8 @@ export default function Feed() {
           preview.list && (
             <div className="row" style={{ justifyContent: "space-between", width: "100%" }}>
               <div style={{ opacity: 0.85 }}>
-                Автор: {preview.list.owner?.displayName || preview.list.owner?.email || "Пользователь"}
+                Автор:{" "}
+                {preview.list.owner?.displayName || preview.list.owner?.email || "Пользователь"}
               </div>
               <button className="button" onClick={() => navigate(`/list/${preview.list.id}`)}>
                 Открыть полностью

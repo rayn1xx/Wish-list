@@ -16,8 +16,8 @@ const getProfile = vi.fn(async (uid: string) =>
   uid === "ME_UID"
     ? { name: "Я", email: "me@example.com", phone: "" }
     : uid === "OTHER"
-    ? { name: "Друг", email: "friend@example.com", phone: "+79990001122" }
-    : null
+      ? { name: "Друг", email: "friend@example.com", phone: "+79990001122" }
+      : null
 );
 const getMyLists = vi.fn(async () => [{ id: "M1", title: "Мой список", visibility: "private" }]);
 const getPublicListsByOwner = vi.fn(async () => [

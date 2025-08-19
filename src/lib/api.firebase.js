@@ -16,10 +16,7 @@ import {
   limit,
   getCountFromServer,
 } from "firebase/firestore";
-import {
-  onSnapshot,
-  limit as qlimit,
-} from "firebase/firestore";
+import { onSnapshot, limit as qlimit } from "firebase/firestore";
 
 export function watchPublicFeed(onNext, onError, opts = {}) {
   const { pageSize = 20 } = opts;
@@ -54,7 +51,6 @@ export function watchPublicFeed(onNext, onError, opts = {}) {
     }
   );
 }
-
 
 export function watchItems(listId, onNext, onError, opts = {}) {
   const { pageSize = 50 } = opts;

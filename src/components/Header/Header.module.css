@@ -72,7 +72,7 @@
   top: 0;
   z-index: 50;
   background: var(--color-bg);
-  border-bottom: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 
   /* mobile-first раскладка */
   display: grid;
@@ -93,7 +93,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
+  gap: 0.6rem;
   font-weight: 900;
   text-decoration: none;
   color: inherit;
@@ -118,15 +118,19 @@
   gap: var(--space-2);
 }
 @media (min-width: 760px) {
-  .nav { display: inline-flex; }
+  .nav {
+    display: inline-flex;
+  }
 }
 .nav a {
   text-decoration: none;
   color: inherit;
-  padding: .6rem .8rem;
+  padding: 0.6rem 0.8rem;
   border-radius: 10px;
 }
-.nav a:hover { background: rgba(0,0,0,.05); }
+.nav a:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
 /* в тёмной теме фон берётся из переменных, поэтому отдельное переопределение не требуется */
 .active {
   background: var(--color-muted);
@@ -137,7 +141,7 @@
 .searchForm {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: .5rem;
+  gap: 0.5rem;
 }
 @media (min-width: 760px) {
   .searchForm {
@@ -145,7 +149,9 @@
     justify-self: end;
   }
 }
-.searchInput { min-width: 0; }
+.searchInput {
+  min-width: 0;
+}
 
 .header {
   position: sticky;
@@ -157,8 +163,11 @@
   border-bottom: 1px solid var(--header-border);
 
   /* легкая тень, чтобы отделить от контента */
-  box-shadow: 0 2px 12px rgba(0,0,0,.04);
-  transition: background .25s ease, color .25s ease, border-color .25s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .inner {
@@ -191,7 +200,7 @@
   background: var(--button-bg);
   color: var(--button-text);
   font-weight: 900;
-  box-shadow: 0 6px 18px rgba(0,0,0,.1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
 }
 
 .nav {
@@ -203,11 +212,15 @@
 .nav a {
   text-decoration: none;
   color: var(--header-text);
-  opacity: .9;
-  transition: opacity .15s ease, color .15s ease;
+  opacity: 0.9;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease;
 }
 
-.nav a:hover { opacity: 1; }
+.nav a:hover {
+  opacity: 1;
+}
 
 .active {
   color: var(--link-active);
@@ -222,41 +235,56 @@
 
 .searchInput {
   width: min(44vw, 420px);
-  padding: .6rem .8rem;
+  padding: 0.6rem 0.8rem;
   border-radius: 12px;
   border: 1px solid var(--header-border);
   background: var(--color-bg);
   color: var(--color-text);
   outline: none;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .searchInput:focus {
   border-color: var(--link-active);
-  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
 }
 
 /* кнопка – наследует переменные */
 .button {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
   background: var(--button-bg);
   color: var(--button-text);
   border: none;
   border-radius: 16px;
-  padding: .7rem 1rem;
+  padding: 0.7rem 1rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0,0,0,.08);
-  transition: transform .05s ease, box-shadow .15s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.05s ease,
+    box-shadow 0.15s ease;
 }
-.button:hover { box-shadow: 0 12px 26px rgba(0,0,0,.12); }
-.button:active { transform: translateY(1px); }
+.button:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+}
+.button:active {
+  transform: translateY(1px);
+}
 
 /* мобильные правки */
 @media (max-width: 768px) {
-  .inner { padding: 10px 16px; gap: 10px; }
-  .nav { display: none; } /* если нужен бургер — можно добавить позже */
-  .searchInput { width: 52vw; }
+  .inner {
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .nav {
+    display: none;
+  } /* если нужен бургер — можно добавить позже */
+  .searchInput {
+    width: 52vw;
+  }
 }
